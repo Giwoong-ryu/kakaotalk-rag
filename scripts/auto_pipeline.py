@@ -20,7 +20,9 @@ from datetime import datetime
 # Gemini 설정
 try:
     import google.generativeai as genai
-    GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY') or 'AIzaSyBcBehAiTaWtnHfTBP-_K-s_nYuZPpdKjs'
+    GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
+    if not GOOGLE_API_KEY:
+        raise ValueError("GOOGLE_API_KEY 환경변수 필요")
     genai.configure(api_key=GOOGLE_API_KEY)
     model = genai.GenerativeModel('gemini-2.0-flash')
     GEMINI_AVAILABLE = True

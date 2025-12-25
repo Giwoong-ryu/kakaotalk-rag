@@ -16,8 +16,10 @@ import time
 from pathlib import Path
 import google.generativeai as genai
 
-# API 키 설정
-GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY') or 'AIzaSyBcBehAiTaWtnHfTBP-_K-s_nYuZPpdKjs'
+# API 키 설정 (환경변수 필수)
+GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
+if not GOOGLE_API_KEY:
+    raise ValueError("GOOGLE_API_KEY 환경변수가 설정되지 않았습니다.")
 
 genai.configure(api_key=GOOGLE_API_KEY)
 
