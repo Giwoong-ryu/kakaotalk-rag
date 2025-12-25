@@ -1,0 +1,92 @@
+{
+  "id": "tech-intel",
+  "version": "1.0",
+  "name": "KakaoTalk Tech Intel Pipeline",
+  "description": "카카오톡 대화 → 분석 → 실행가능 항목 추출 → 시스템 적용",
+
+  "triggers": ["카톡 작업", "카톡 분석", "tech intel", "대화 분석"],
+
+  "state": {
+    "indexFile": "data/index_analyzed.json",
+    "implementableFile": "data/implementable_items.md"
+  },
+
+  "workflow": {
+    "onTrigger": [
+      {
+        "step": 1,
+        "name": "상태 확인",
+        "action": "check_last_date",
+        "description": "index_analyzed.json에서 마지막 처리 날짜 확인"
+      },
+      {
+        "step": 2,
+        "name": "새 파일 감지",
+        "action": "detect_new_files",
+        "description": "카톡내용/ 폴더에서 새 파일 확인"
+      },
+      {
+        "step": 3,
+        "name": "갭 분석",
+        "action": "analyze_gap",
+        "description": "처리 안 된 날짜 식별"
+      },
+      {
+        "step": 4,
+        "name": "대화 추출",
+        "action": "extract_conversations",
+        "condition": "missing_dates.length > 0"
+      },
+      {
+        "step": 5,
+        "name": "Gemini 분석",
+        "action": "analyze_with_gemini",
+        "model": "gemini-2.0-flash"
+      },
+      {
+        "step": 6,
+        "name": "실행가능 항목 추출",
+        "action": "extract_implementable"
+      },
+      {
+        "step": 7,
+        "name": "적용 제안",
+        "action": "suggest_apply",
+        "autoAsk": true
+      }
+    ]
+  },
+
+  "implementableCategories": [
+    {
+      "category": "hooks",
+      "description": "Claude Code Hook 설정",
+      "targetFile": "~/.claude/state/routing.json"
+    },
+    {
+      "category": "skills",
+      "description": "새로운 Skill 추가",
+      "targetDir": "~/.claude/commands/"
+    },
+    {
+      "category": "mcp",
+      "description": "MCP 서버 설정",
+      "targetFile": "~/.mcp.json"
+    },
+    {
+      "category": "patterns",
+      "description": "코딩 패턴",
+      "targetFile": "~/.claude/state/patterns.json"
+    },
+    {
+      "category": "prompt",
+      "description": "프롬프트 개선",
+      "targetFile": "~/.claude/CLAUDE.md"
+    }
+  ],
+
+  "_meta": {
+    "createdAt": "2025-12-25",
+    "author": "Claude Opus 4.5"
+  }
+}

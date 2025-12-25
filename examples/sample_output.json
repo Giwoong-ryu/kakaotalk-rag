@@ -1,0 +1,44 @@
+{
+  "id": "kakao-2025-12-25-001",
+  "source": "kakao",
+  "date": "2025-12-25",
+  "title": "AI 코딩 도구 활용 및 문제 해결 관련 토론",
+  "score": 220,
+  "quality": 8,
+  "message_count": 57,
+  "speaker_count": 15,
+  "analyzed": {
+    "title": "Gemini 코딩 성능, Codex 평가, Face-swap API 관련 논의",
+    "contexts": [
+      {
+        "context_title": "Gemini 코딩 성능에 대한 사용자 의견 교환",
+        "content": "- Gemini 3 Flash 50% 할인 소식\n- 코딩에는 최악이라는 평가\n- 지시문 잘 안따르고 자유로운 부분이 있어서 창작에는 좋지만 코딩에는 부적합\n- Antigravity와 함께 쓰면 더 최악 (하루종일 뺑글뺑글)"
+      },
+      {
+        "context_title": "Antigravity 사용 및 모델 선택 논의",
+        "content": "- Antigravity에서 Opus 사용하면 괜찮음\n- Claude Max 사용량 x2 이벤트\n- /ultrathink 써가면서 작업 가능"
+      },
+      {
+        "context_title": "Codex 팀 사용 및 성능 평가",
+        "content": "- Codex 5.2 Extra High 모드 호평\n- 체감상 Opus보다 더 좋은 느낌\n- CLI에서 사용 중"
+      }
+    ],
+    "analyzed_at": "2025-12-25 15:39:00"
+  },
+  "implementable_items": [
+    {
+      "title": "Codex 5.2 Extra High 모드 활용",
+      "category": "patterns",
+      "description": "Codex CLI에서 Extra High 모드 사용 시 Opus 수준 성능",
+      "implementation": "codex --mode extra-high",
+      "priority": "medium"
+    },
+    {
+      "title": "Gemini 코딩 회피 규칙",
+      "category": "prompt",
+      "description": "Gemini는 멀티모달/리서치용, 코딩은 Claude 사용",
+      "implementation": "CLAUDE.md에 모델 선택 가이드 추가",
+      "priority": "high"
+    }
+  ]
+}

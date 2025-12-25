@@ -1,0 +1,15 @@
+{
+  "systems": {
+    "tech-intel": {
+      "name": "Tech Intel Pipeline",
+      "description": "카톡 대화 → 분석 → 실행가능 항목 추출 → 시스템 적용",
+      "triggers": ["카톡 작업", "카톡 분석", "tech intel", "대화 분석"],
+      "configPath": "./tech-intel.json",
+      "status": "active"
+    }
+  },
+  "_meta": {
+    "description": "시스템 인덱스 - 트리거 키워드로 자동 라우팅",
+    "lastUpdated": "2025-12-25"
+  }
+}
